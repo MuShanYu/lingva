@@ -8,6 +8,7 @@ import {
 } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 import { useContent } from '@/i18n/context'
+import { STORE_URL } from '@/seo/structuredData'
 
 const content = {
   zh: {
@@ -54,7 +55,7 @@ export default function Cta() {
 
         <div className="mt-8">
           <a
-            href="#"
+            href={STORE_URL ?? '#'}
             className="rounded-full bg-gradient-to-r from-brand to-accent-purple px-8 py-3 text-sm font-medium text-white shadow-lg shadow-brand/30 transition hover:opacity-90"
           >
             {t.cta}

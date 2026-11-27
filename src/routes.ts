@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import { contentPath } from '@/i18n/urls'
 
 /**
  * 首页之外的页面按路由拆包，首页 JS 里不带帮助中心和隐私政策的正文。
@@ -14,6 +15,6 @@ export const Help = lazy(loaders['/help'])
 
 /** 直接打开 /privacy、/help 时先把对应的包加载好再渲染，避免预渲染内容被 Suspense 空白替换 */
 export function preloadRoute(pathname: string): Promise<unknown> {
-  const path = pathname.replace(/\/+$/, '') as keyof typeof loaders
+  const path = contentPath(pathname) as keyof typeof loaders
   return loaders[path]?.() ?? Promise.resolve()
 }

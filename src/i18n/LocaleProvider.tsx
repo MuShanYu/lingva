@@ -1,43 +1,20 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { LocaleContext, LOCALES, type Locale } from './context'
-import { getPageMeta } from './pageMeta'
+import { LocaleContext } from './context'
+import { applyHead } from '@/seo/head'
+import { localeOf } from './urls'
 
-const STORAGE_KEY = 'lingva-web:locale'
-
-const htmlLang: Record<Locale, string> = { zh: 'zh-CN', en: 'en' }
-
-/** 默认英文；用户手动切换过语言后记住选择。 */
-function detectLocale(): Locale {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved && (LOCALES as string[]).includes(saved)) return saved as Locale
-  } catch {
-    // 隐私模式等场景下 localStorage 可能不可用，退回默认语言
-  }
-  return 'en'
-}
-
+/**
+ * 语言由 URL 决定（英文在根路径，中文在 /zh 下），不存 localStorage：
+ * 同一条链接在任何浏览器、任何爬虫眼里都是同一个语言版本，切语言就是换 URL。
+ */
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(detectLocale)
-
-  // 标题和描述跟随当前页面与语言，切换路由或语言时都要更新
   const { pathname } = useLocation()
+  const locale = localeOf(pathname)
+
   useEffect(() => {
-    const m = getPageMeta(pathname, locale)
-    document.documentElement.lang = htmlLang[locale]
-    document.title = m.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', m.description)
-  }, [locale, pathname])
+    applyHead(pathname, locale)
+  }, [pathname, locale])
 
-  const setLocale = (next: Locale) => {
-    setLocaleState(next)
-    try {
-      localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // 存不下就只在本次会话生效
-    }
-  }
-
-  return <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>
+  return <LocaleContext.Provider value={{ locale }}>{children}</LocaleContext.Provider>
 }

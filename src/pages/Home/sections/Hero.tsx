@@ -9,6 +9,7 @@ import {
   IconControl,
 } from '@/components/icons'
 import { useLocale } from '@/i18n/context'
+import { STORE_URL } from '@/seo/structuredData'
 
 // Aurora 依赖 WebGL 库 ogl，单独拆包异步加载；系统开启"减少动态效果"时不加载
 const Aurora = lazy(() => import('@/components/react-bits/Aurora'))
@@ -115,7 +116,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               id="download"
-              href="#"
+              href={STORE_URL ?? '#'}
               className="rounded-full bg-gradient-to-r from-brand to-accent-purple px-6 py-3 text-sm font-medium text-white shadow-lg shadow-brand/25 transition hover:opacity-90"
             >
               {t.cta}

@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { useLocale } from '@/i18n/context'
 import { CONTACT_EMAIL, ISSUES_URL } from '@/pages/Privacy/parts'
+import JsonLd from '@/components/JsonLd'
 import { faqGroups, type FaqItem } from './faq'
+import { faqPage } from './structuredData'
 
 const content = {
   zh: {
@@ -51,6 +53,7 @@ export default function Help() {
 
   return (
     <section className="mx-auto max-w-3xl px-6 pb-24 pt-32 text-gray-700">
+      <JsonLd data={faqPage(locale)} />
       <h1 className="text-3xl font-semibold text-gray-900">{t.title}</h1>
       <p className="mt-6 max-w-xl text-sm leading-relaxed text-gray-500">
         {t.introBefore}{' '}

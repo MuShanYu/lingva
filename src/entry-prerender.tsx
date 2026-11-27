@@ -5,6 +5,7 @@ import App from './App.tsx'
 import AppProviders from '@/AppProviders'
 
 export { pageMeta } from '@/i18n/pageMeta'
+export { HTML_LANG, absoluteUrl, alternates, contentPath, localeOf } from '@/i18n/urls'
 
 /**
  * 构建时预渲染入口（`vite build --ssr` 打包，由 scripts/prerender.mjs 调用）。

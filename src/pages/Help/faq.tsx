@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { LocalLink } from '@/components/layout/LocalLink'
 import { Rocket, Globe, Captions, TextSelect, BookOpen } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { IconBook, IconByoa, IconDoc, IconShieldCheck } from '@/components/icons'
@@ -181,7 +181,7 @@ const zh: FaqGroup[] = [
         a: (
           <>
             不会。API 密钥只保存在本机浏览器，只随请求发给对应的翻译服务商；要翻译的文字由浏览器直接发给你选择的翻译服务，LingVa 没有中转服务器。只有漫画与图片翻译，以及 PDF 的扫描页识别和版面增强，会把图片发到 LingVa 的识别服务（版面增强还会附带该页文字的位置和内容）。
-            完整说明见<Link to="/privacy" className="text-brand hover:underline">隐私政策</Link>。
+            完整说明见<LocalLink to="/privacy" className="text-brand hover:underline">隐私政策</LocalLink>。
           </>
         ),
       },
@@ -388,7 +388,7 @@ const en: FaqGroup[] = [
         a: (
           <>
             No. API keys are stored only in your browser and sent only to the matching translation provider. The text you translate goes straight from your browser to the translation service you chose — LingVa runs no proxy. Only manga and image translation, and the PDF reader’s scanned-page recognition and layout enhancement, send images to LingVa’s recognition service (layout enhancement also includes the positions and content of that page’s text).
-            {' '}For full details, see the <Link to="/privacy" className="text-brand hover:underline">privacy policy</Link>.
+            {' '}For full details, see the <LocalLink to="/privacy" className="text-brand hover:underline">privacy policy</LocalLink>.
           </>
         ),
       },

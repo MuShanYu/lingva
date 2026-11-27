@@ -1,5 +1,7 @@
 import { Suspense, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useLocale } from '@/i18n/context'
+import { localizePath } from '@/i18n/urls'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Home from '@/pages/Home/Home'
@@ -27,6 +29,12 @@ function ScrollRestoration() {
   return null
 }
 
+/** 未知路径回到当前语言的首屏，免得 404.html 跳转后留一片空白 */
+function NotFound() {
+  const { locale } = useLocale()
+  return <Navigate to={localizePath('/', locale)} replace />
+}
+
 function App() {
   return (
     <div className="min-h-screen bg-white">
@@ -37,6 +45,10 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/help" element={<Help />} />
+          <Route path="/zh" element={<Home />} />
+          <Route path="/zh/privacy" element={<Privacy />} />
+          <Route path="/zh/help" element={<Help />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Footer />
