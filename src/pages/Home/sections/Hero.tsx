@@ -34,12 +34,14 @@ const content = {
       'LingVa 是一款为阅读而生的 Chrome 翻译扩展。划词、网页、视频字幕、PDF 与文档、漫画，一处配置，随处翻译。',
     cta: '添加到 Chrome',
     badges: [
-      { icon: IconShieldCheck, label: '完全免费' },
+      { icon: IconShieldCheck, label: '扩展免费' },
       { icon: IconNoAds, label: '无广告' },
       { icon: IconLocalFirst, label: '数据本地存储' },
       { icon: IconNoTracking, label: '隐私安全' },
       { icon: IconControl, label: '完全自主控制' },
     ],
+    pricingNote:
+      '扩展本体免费，内置引擎开箱即用；自带第三方 API 由对应服务商计费，官方图片与 PDF 识别提供每日免费额度（也可自部署）。',
     imgAlt: 'LingVa 划词翻译弹窗，展示词典卡片',
   },
   en: {
@@ -50,12 +52,14 @@ const content = {
       'LingVa is a Chrome translation extension built for reading. Selected text, web pages, video subtitles, PDFs and documents, manga — configure once, translate everywhere.',
     cta: 'Add to Chrome',
     badges: [
-      { icon: IconShieldCheck, label: 'Completely free' },
+      { icon: IconShieldCheck, label: 'Free extension' },
       { icon: IconNoAds, label: 'No ads' },
       { icon: IconLocalFirst, label: 'Data stays local' },
       { icon: IconNoTracking, label: 'Privacy first' },
       { icon: IconControl, label: 'Fully in your control' },
     ],
+    pricingNote:
+      'The extension itself is free with a built-in engine ready out of the box. Third-party APIs are billed by their providers, and official image & PDF recognition includes a free daily quota (or self-host your own).',
     imgAlt: 'LingVa selection translation popup with a dictionary card',
   },
 }
@@ -79,7 +83,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2">
         <div>
           <span className="inline-block rounded-full bg-brand/10 px-4 py-1 text-xs font-medium text-brand">
-            FREE · NO ADS
+            FREE EXTENSION · NO ADS
           </span>
 
           {/* SplitText / BlurText 只在挂载时拆分文字，切换语言要靠 key 重新挂载 */}
@@ -131,6 +135,9 @@ export default function Hero() {
               </div>
             ))}
           </div>
+          <p className="mt-4 max-w-lg text-xs leading-relaxed text-gray-400">
+            {t.pricingNote}
+          </p>
         </div>
 
         <div>

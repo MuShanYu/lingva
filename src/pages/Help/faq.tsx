@@ -136,7 +136,7 @@ const zh: FaqGroup[] = [
       },
       {
         q: '需要配置什么吗？要花钱吗？',
-        a: '默认使用 LingVa 官方图片识别服务，免注册、免配置，每天有免费额度；赞助可获得更多额度。翻译这一步用的是你在设置页选择的翻译引擎，内置引擎免费。也可以自己部署开源的识别服务端，不限额度；它与官方服务使用同样的识别与擦字算法，效果完全一样，没有任何功能阉割。',
+        a: '默认使用 LingVa 官方图片识别服务，免注册、免配置，每天有免费额度；赞助可获得更多额度。翻译这一步用的是你在设置页选择的翻译引擎，内置引擎免费，自带的第三方 API 由对应服务商计费。也可以自己部署开源的识别服务端，不限额度；它与官方服务使用同样的识别与擦字算法，效果完全一样，没有任何功能阉割。',
       },
       {
         q: '某一页翻译失败了怎么办？',
@@ -343,7 +343,7 @@ const en: FaqGroup[] = [
       },
       {
         q: 'Do I need to configure anything? Does it cost money?',
-        a: 'By default it uses the official LingVa image recognition service: no sign-up, no setup, and a free daily quota; sponsors get more quota. The translation step uses the engine you selected in settings, and the built-in engine is free. You can also deploy the open-source recognition server yourself with no quota limits; it uses exactly the same recognition and text-removal algorithms as the official service — same results, no features held back.',
+        a: 'By default it uses the official LingVa image recognition service: no sign-up, no setup, and a free daily quota; sponsors get more quota. The translation step uses the engine you selected in settings: the built-in engine is free, while your own third-party APIs are billed by their providers. You can also deploy the open-source recognition server yourself with no quota limits; it uses exactly the same recognition and text-removal algorithms as the official service — same results, no features held back.',
       },
       {
         q: 'What if a page fails to translate?',
