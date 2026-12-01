@@ -27,11 +27,11 @@ function shouldShowAurora() {
 
 const content = {
   zh: {
-    titleLead: '翻译，不应该',
-    titleAccent: '打断',
-    titleTail: '你的阅读。',
+    titleLead: '打破语言边界，',
+    titleAccent: '自由探索',
+    titleTail: '世界。',
     subtitle:
-      'LingVa 是一款为阅读而生的 Chrome 翻译扩展。划词、网页、视频字幕、PDF 与文档、漫画，一处配置，随处翻译。',
+      '从网页、视频到 PDF 和漫画，让语言不再成为获取知识与探索世界的障碍。自由选择翻译引擎，享受自然的跨语言阅读体验。',
     cta: '添加到 Chrome',
     badges: [
       { icon: IconShieldCheck, label: '扩展免费' },
@@ -45,11 +45,11 @@ const content = {
     imgAlt: 'LingVa 划词翻译弹窗，展示词典卡片',
   },
   en: {
-    titleLead: 'Translation shouldn’t',
-    titleAccent: 'interrupt',
-    titleTail: ' your reading.',
+    titleLead: 'Break language barriers.',
+    titleAccent: 'Explore freely',
+    titleTail: '.',
     subtitle:
-      'LingVa is a Chrome translation extension built for reading. Selected text, web pages, video subtitles, PDFs and documents, manga — configure once, translate everywhere.',
+      'From websites and videos to PDFs and manga, LingVa brings translation into your everyday reading. Choose your own translation engine and explore the world beyond language barriers.',
     cta: 'Add to Chrome',
     badges: [
       { icon: IconShieldCheck, label: 'Free extension' },
