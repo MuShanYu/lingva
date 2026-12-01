@@ -15,10 +15,9 @@ import { STORE_URL } from '@/seo/structuredData'
 const Aurora = lazy(() => import('@/components/react-bits/Aurora'))
 // SplitText 依赖 gsap（约 120KB），同样拆包；加载完成前先显示同样排版的静态标题
 const SplitText = lazy(() => import('@/components/react-bits/SplitText'))
-const titleLeadClass = 'block text-4xl font-semibold text-gray-900 sm:text-5xl'
-// BlurText 依赖 motion，同理拆包
-const BlurText = lazy(() => import('@/components/react-bits/BlurText'))
-const subtitleClass = 'mt-6 max-w-lg text-base text-gray-500 sm:text-lg'
+const titleLineClass =
+  'block w-full text-left text-3xl font-semibold tracking-tight leading-[1.25] sm:text-[2.75rem] lg:text-[2.5rem] xl:text-[2.75rem]'
+const subtitleClass = 'mt-6 max-w-lg text-base leading-relaxed text-gray-500 sm:text-lg'
 
 // 预渲染时没有 window，不输出 Aurora；客户端渲染（不做 hydrate）时再按系统设置决定
 function shouldShowAurora() {
@@ -28,8 +27,8 @@ function shouldShowAurora() {
 const content = {
   zh: {
     titleLead: '打破语言边界，',
-    titleAccent: '自由探索',
-    titleTail: '世界。',
+    titleAccent: '自由探索世界',
+    titleTail: '。',
     subtitle:
       '从网页、视频到 PDF 和漫画，让语言不再成为获取知识与探索世界的障碍。自由选择翻译引擎，享受自然的跨语言阅读体验。',
     cta: '添加到 Chrome',
@@ -86,14 +85,14 @@ export default function Hero() {
             FREE EXTENSION · NO ADS
           </span>
 
-          {/* SplitText / BlurText 只在挂载时拆分文字，切换语言要靠 key 重新挂载 */}
-          <h1 className="mt-6">
+          {/* SplitText 只在挂载时拆分文字，切换语言要靠 key 重新挂载 */}
+          <h1 className="mt-6 flex flex-col gap-1">
             <Suspense
               fallback={
                 // 与 SplitText 渲染出的外层标签保持同样的 class 和对齐，替换时不跳动
                 <span
-                  className={`split-parent inline-block overflow-hidden whitespace-normal ${titleLeadClass}`}
-                  style={{ textAlign: 'center', wordWrap: 'break-word' }}
+                  className={`split-parent overflow-hidden whitespace-normal text-gray-900 ${titleLineClass}`}
+                  style={{ textAlign: 'left', wordWrap: 'break-word' }}
                 >
                   {t.titleLead}
                 </span>
@@ -103,19 +102,20 @@ export default function Hero() {
                 key={`title-${locale}`}
                 text={t.titleLead}
                 tag="span"
-                className={titleLeadClass}
+                textAlign="left"
+                className={`text-gray-900 ${titleLineClass}`}
                 splitType="words"
               />
             </Suspense>
-            <span className="block text-4xl font-semibold sm:text-5xl">
+            <span className={titleLineClass}>
               <span className="bg-gradient-to-r from-brand to-accent-purple bg-clip-text text-transparent">{t.titleAccent}</span>
               <span className="text-gray-900">{t.titleTail}</span>
             </span>
           </h1>
 
-          <Suspense fallback={<p className={`blur-text ${subtitleClass} flex flex-wrap`}>{t.subtitle}</p>}>
-            <BlurText key={`subtitle-${locale}`} text={t.subtitle} className={subtitleClass} animateBy="words" />
-          </Suspense>
+          <p key={`subtitle-${locale}`} className={`${subtitleClass} hero-blur-in`}>
+            {t.subtitle}
+          </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
