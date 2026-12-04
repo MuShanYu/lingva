@@ -120,7 +120,9 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               id="download"
-              href={STORE_URL ?? '#'}
+              href={STORE_URL}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-full bg-gradient-to-r from-brand to-accent-purple px-6 py-3 text-sm font-medium text-white shadow-lg shadow-brand/25 transition hover:opacity-90"
             >
               {t.cta}

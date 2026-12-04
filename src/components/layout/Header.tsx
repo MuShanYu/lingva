@@ -3,6 +3,7 @@ import { HashLink } from '@/components/layout/HashLink'
 import LocaleSwitch from '@/i18n/LocaleSwitch'
 import { useContent, useLocale } from '@/i18n/context'
 import { localizePath } from '@/i18n/urls'
+import { STORE_URL } from '@/seo/structuredData'
 
 const content = {
   zh: {
@@ -47,12 +48,14 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <LocaleSwitch />
-          <HashLink
-            href="#download"
+          <a
+            href={STORE_URL}
+            target="_blank"
+            rel="noreferrer"
             className="rounded-full bg-brand px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-brand-dark"
           >
             {t.cta}
-          </HashLink>
+          </a>
         </div>
       </div>
     </header>

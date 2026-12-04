@@ -2,8 +2,9 @@ import type { Locale } from '@/i18n/context'
 import { getPageMeta } from '@/i18n/pageMeta'
 import { HTML_LANG, SITE, absoluteUrl } from '@/i18n/urls'
 
-/** Chrome 应用商店地址：审核通过后填这里，官网 CTA 和 JSON-LD 的 installUrl 一起生效 */
-export const STORE_URL: string | null = null
+/** Chrome 应用商店地址：官网 CTA 与 JSON-LD 的 installUrl 共用 */
+export const STORE_URL =
+  'https://chromewebstore.google.com/detail/ieemaamnhefplfgcgdllcpdkbohleeee'
 
 export function webSite(locale: Locale) {
   return {
@@ -28,6 +29,6 @@ export function softwareApplication(locale: Locale) {
     inLanguage: HTML_LANG[locale],
     screenshot: `${SITE}/og-image.png`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    ...(STORE_URL ? { installUrl: STORE_URL } : {}),
+    installUrl: STORE_URL,
   }
 }

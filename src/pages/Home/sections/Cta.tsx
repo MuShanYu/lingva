@@ -55,7 +55,9 @@ export default function Cta() {
 
         <div className="mt-8">
           <a
-            href={STORE_URL ?? '#'}
+            href={STORE_URL}
+            target="_blank"
+            rel="noreferrer"
             className="rounded-full bg-gradient-to-r from-brand to-accent-purple px-8 py-3 text-sm font-medium text-white shadow-lg shadow-brand/30 transition hover:opacity-90"
           >
             {t.cta}
